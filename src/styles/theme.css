@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-ce-navy text-gray-100 antialiased;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-ce-green text-ce-navy font-bold py-3 px-6 rounded-lg
+           transition-all duration-300 hover:scale-105 hover:shadow-lg
+           hover:shadow-ce-green/50 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-ce-navy-light text-ce-gold border-2 border-ce-gold
+           font-semibold py-3 px-6 rounded-lg transition-all duration-300
+           hover:bg-ce-gold hover:text-ce-navy active:scale-95;
+  }
+
+  .input-field {
+    @apply w-full bg-ce-navy-light border-2 border-gray-600
+           rounded-lg px-4 py-3 text-gray-100 placeholder-gray-500
+           focus:border-ce-green focus:outline-none focus:ring-2
+           focus:ring-ce-green/50 transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-ce-navy-light rounded-xl p-6 border border-gray-700
+           shadow-lg hover:border-ce-gold/50 transition-all duration-300;
+  }
+
+  .label {
+    @apply block text-ce-gold font-semibold mb-2 text-sm uppercase
+           tracking-wide;
+  }
+
+  .table-header {
+    @apply bg-ce-navy-light text-ce-gold font-bold py-3 px-4
+           text-left border-b-2 border-ce-gold/50;
+  }
+
+  .table-cell {
+    @apply py-3 px-4 border-b border-gray-700;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #fbbf24;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #39ff14;
+}
+
+/* Animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(57, 255, 20, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(57, 255, 20, 0.8);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
